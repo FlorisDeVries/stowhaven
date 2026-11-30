@@ -2,6 +2,8 @@ using System.Net;
 using Azure.Core;
 using FlorisDeV.BackupClient.Clients.BackupApi;
 using FlorisDeV.BackupClient.Services;
+using FlorisDeV.BackupContracts.Api.Requests;
+using FlorisDeV.BackupContracts.State;
 using FluentAssertions;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -39,6 +41,13 @@ public sealed class BackupApiWakeUpClientRegistrationTests
         using var response = await api.Ping();
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.Equal("test-token", terminal.AuthorizationParameter);
+
+        var deviceId = Guid.Parse("36f3e7ae-8b27-45d7-b679-d80b36db563c");
+        var registration = await api.RegisterDevice(new RegisterDeviceRequest { DeviceId = deviceId });
+        Assert.Equal($"{{\"deviceId\":\"{deviceId}\"}}", terminal.RequestBody);
+        Assert.Equal(deviceId, registration.DeviceId);
+        Assert.Equal("tenant", registration.TenantId);
+        Assert.Equal(DeviceRegistrationStatus.Active, registration.Status);
     }
 
     [Fact]
@@ -84,13 +93,21 @@ public sealed class BackupApiWakeUpClientRegistrationTests
 
         public string? AuthorizationParameter { get; private set; }
 
-        protected override Task<HttpResponseMessage> SendAsync(
+        public string? RequestBody { get; private set; }
+
+        protected override async Task<HttpResponseMessage> SendAsync(
             HttpRequestMessage request,
             CancellationToken cancellationToken)
         {
             AuthorizationScheme = request.Headers.Authorization?.Scheme;
             AuthorizationParameter = request.Headers.Authorization?.Parameter;
-            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK));
+            RequestBody = request.Content is null ? null : await request.Content.ReadAsStringAsync(cancellationToken);
+            return new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent(
+                    """{"deviceId":"36f3e7ae-8b27-45d7-b679-d80b36db563c","tenantId":"tenant","userId":"user","status":"Active"}""",
+                    System.Text.Encoding.UTF8, "application/json")
+            };
         }
     }
 }
