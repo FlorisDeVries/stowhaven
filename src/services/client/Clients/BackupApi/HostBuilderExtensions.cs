@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 using Azure.Core;
 using FlorisDeV.BackupClient.Clients.BackupApi.Config;
 using FlorisDeV.BackupClient.Services;
@@ -101,6 +102,7 @@ public static class HostBuilderExtensions
                 {
                     PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
                     DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
+                    TypeInfoResolver = new DefaultJsonTypeInfoResolver(),
                     Converters = { new JsonStringEnumConverter() }
                 })
             })
