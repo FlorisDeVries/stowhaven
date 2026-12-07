@@ -18,7 +18,7 @@
         <PackageReference Include="Dapr.Client" Version="1.19.1" />
         <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.15" />
         <PackageReference Include="Swashbuckle.AspNetCore" Version="9.0.6" />
-        <PackageReference Include="Refit" Version="17.0.0"/>
+        <PackageReference Include="Refit" Version="17.1.0"/>
     </ItemGroup>
 
     <ItemGroup>
