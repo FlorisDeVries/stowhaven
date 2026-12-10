@@ -16,9 +16,9 @@
         <PackageReference Include="Azure.Storage.Files.DataLake" Version="12.28.1" />
         <PackageReference Include="Dapr.AspNetCore" Version="1.19.1" />
         <PackageReference Include="Dapr.Client" Version="1.19.1" />
-        <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.15" />
+        <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.16" />
         <PackageReference Include="Swashbuckle.AspNetCore" Version="9.0.6" />
-        <PackageReference Include="Refit" Version="17.1.0"/>
+        <PackageReference Include="Refit" Version="18.1.0"/>
     </ItemGroup>
 
     <ItemGroup>
